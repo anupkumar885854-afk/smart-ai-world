@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL IN ONE AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:white;font-family:Arial}
+header{padding:20px;background:#111a30;text-align:center;border-bottom:1px solid #00d9ff}
+.logo{font-size:25px;font-weight:bold;color:#00e5ff}
+.hero{text-align:center;padding:35px 12px}
+.hero h1{font-size:30px}
+.hero span{color:#00e5ff}
+.hero p{color:#aab8d2}
+input,textarea{width:100%;padding:14px;margin:10px 0;background:#101b31;color:white;border:1px solid #40516e;border-radius:10px;font-size:15px}
+.search{max-width:500px}
+h2{color:#00e5ff;padding-left:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:15px;max-width:900px;margin:auto}
+.tool{background:#151f36;border:1px solid #283956;border-radius:15px;padding:18px 8px;text-align:center;cursor:pointer}
+.tool:hover{border-color:#00e5ff}
+.emoji{font-size:32px}
+.tool h3{font-size:14px}
+.tool p{font-size:11px;color:#aab8d2}
+button{padding:13px 18px;background:#00c9e8;color:#061323;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:15px}
+.panel{background:#131e35;padding:22px;border-radius:17px;width:100%;max-width:500px;max-height:90vh;overflow:auto;border:1px solid #00d9ff}
+.close{float:right;background:#35425b;color:white}
+textarea{min-height:120px}
+.output{background:#080f20;padding:15px;margin-top:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#aab8d2}
+</style>
+</head>
+<body>
+<header><div class="logo">✨ ALL IN ONE AI</div><p>20 AI TOOLS</p></header>
+<section class="hero">
+<h1>Welcome to <span>ALL IN ONE AI</span></h1>
+<p>Everything You Need, One AI Platform 🚀</p>
+<input class="search" id="search" placeholder="🔍 Search AI Tools..." oninput="searchTools()">
+</section>
+<h2>🚀 Explore AI Tools</h2>
+<div class="grid" id="tools"></div>
+<div class="modal" id="modal">
+<div class="panel">
+<button class="close" onclick="closeTool()">CLOSE ✕</button>
+<h2 id="toolTitle">AI Tool</h2><p id="toolDesc"></p>
+<textarea id="prompt" placeholder="Write your prompt here..."></textarea>
+<button onclick="generate()">GENERATE ✨</button>
+<button onclick="clearPrompt()">CLEAR</button>
+<div class="output" id="output">Your result will appear here.</div>
+<button onclick="copyResult()">COPY RESULT</button>
+</div></div>
+<footer><h2>✨ ALL IN ONE AI</h2><p>All Your AI Tools in One Place</p><p>© 2026 ALL IN ONE AI</p></footer>
+<script>
+const data=[
+["💬","AI Chat","Ask questions and get answers."],
+["🎨","AI Image Generator","Create images from text."],
+["🎬","AI Video Maker","Create video ideas."],
+["💻","AI Coding","Coding assistance."],
+["🎙️","AI Voice Generator","Create voice scripts."],
+["🎵","AI Music Creator","Create music ideas."],
+["🖼️","AI Photo Editor","Edit photo concepts."],
+["✂️","Background Remover","Remove image backgrounds."],
+["✨","AI Logo Maker","Create logo ideas."],
+["📸","AI Thumbnail Maker","Make thumbnails."],
+["🌐","AI Translator","Translate languages."],
+["✍️","AI Writer","Write content."],
+["📖","AI Story Maker","Create stories."],
+["📄","AI PDF Assistant","Work with PDF documents."],
+["📝","AI Grammar Checker","Check grammar."],
+["➗","AI Math Helper","Math explanations."],
+["🗣️","AI Speech to Text","Transcribe speech."],
+["🔊","AI Text to Speech","Convert text to voice."],
+["🪄","AI Poster Maker","Create poster ideas."],
+["🎥","AI Video Script Maker","Write video scripts."]
+];
+let selected="";
+function showTools(list=data){
+const box=document.getElementById("tools");box.innerHTML="";
+list.forEach(item=>{
+const div=document.createElement("div");div.className="tool";
+div.innerHTML=`<div class="emoji">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p>`;
+div.onclick=()=>openTool(item);box.appendChild(div);
+});
+}
+function searchTools(){
+let q=document.getElementById("search").value.toLowerCase();
+showTools(data.filter(t=>t[1].toLowerCase().includes(q)));
+}
+function openTool(item){
+selected=item[1];
+document.getElementById("toolTitle").textContent=item[0]+" "+item[1];
+document.getElementById("toolDesc").textContent=item[2];
+document.getElementById("prompt").value="";
+document.getElementById("output").textContent="Enter your prompt.";
+document.getElementById("modal").style.display="flex";
+}
+function closeTool(){document.getElementById("modal").style.display="none";}
+function clearPrompt(){
+document.getElementById("prompt").value="";
+document.getElementById("output").textContent="Your result will appear here.";
+}
+function generate(){
+let p=document.getElementById("prompt").value.trim();
+if(!p){alert("Please write a prompt first!");return;}
+document.getElementById("output").textContent=
+"ALL IN ONE AI - DEMO\n\nSelected Tool: "+selected+
+"\n\nYour Prompt: "+p+
+"\n\nThis is a demo interface. Connect a secure backend and AI API to generate real AI results.";
+}
+function copyResult(){
+let text=document.getElementById("output").textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert("Copied!"));}
+else{alert("Please select and copy the text.");}
+}
+showTools();
+</script>
+</body>
+</html>
